@@ -1,4 +1,5 @@
 import Link from "next/link"
+import { contactData } from "@/data/portfolio-data"
 
 export function Contact() {
   return (
@@ -7,13 +8,13 @@ export function Contact() {
         <div className="grid gap-12 md:grid-cols-2 md:gap-16 items-start">
           <div>
             <p className="mb-3 text-sm uppercase tracking-[0.3em] text-accent">
-              Contact
+              {contactData.tagline}
             </p>
             <h2 className="font-serif text-4xl text-foreground md:text-5xl text-balance">
-              {"Let's Connect"}
+              {contactData.heading}
             </h2>
             <p className="mt-6 text-lg leading-relaxed text-muted-foreground">
-              {"Whether you'd like to discuss opportunities in hospitality, share industry insights, or simply say hello \u2014 I'd love to hear from you."}
+              {contactData.description}
             </p>
           </div>
 
@@ -28,12 +29,12 @@ export function Contact() {
               <div>
                 <p className="text-sm uppercase tracking-widest text-muted-foreground">LinkedIn</p>
                 <Link
-                  href="https://www.linkedin.com/in/lai-anh-tuan"
+                  href={contactData.linkedin.url}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="mt-1 inline-flex items-center gap-1 text-foreground transition-colors hover:text-accent"
                 >
-                  linkedin.com/in/lai-anh-tuan
+                  {contactData.linkedin.displayText}
                   <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                     <path d="M7 7h10v10"/><path d="M7 17 17 7"/>
                   </svg>
@@ -41,7 +42,7 @@ export function Contact() {
               </div>
             </div>
 
-            {/* Email placeholder */}
+            {/* Email */}
             <div className="flex items-start gap-4">
               <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-sm bg-accent/10">
                 <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="text-accent" aria-hidden="true">
@@ -52,10 +53,10 @@ export function Contact() {
               <div>
                 <p className="text-sm uppercase tracking-widest text-muted-foreground">Email</p>
                 <Link
-                  href="mailto:laianhtuan@email.com"
+                  href={`mailto:${contactData.email.address}`}
                   className="mt-1 inline-flex items-center gap-1 text-foreground transition-colors hover:text-accent"
                 >
-                  laianhtuan@email.com
+                  {contactData.email.address}
                 </Link>
               </div>
             </div>
@@ -70,7 +71,7 @@ export function Contact() {
               </div>
               <div>
                 <p className="text-sm uppercase tracking-widest text-muted-foreground">Location</p>
-                <p className="mt-1 text-foreground">Vietnam</p>
+                <p className="mt-1 text-foreground">{contactData.location}</p>
               </div>
             </div>
           </div>

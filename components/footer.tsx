@@ -1,13 +1,14 @@
 import Link from "next/link"
+import { footerData } from "@/data/portfolio-data"
 
 export function Footer() {
   return (
     <footer className="border-t border-border bg-primary py-12">
       <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-6 px-6 md:flex-row">
-        <p className="font-serif text-lg text-primary-foreground">Lai Anh Tuan</p>
+        <p className="font-serif text-lg text-primary-foreground">{footerData.name}</p>
         <div className="flex items-center gap-6">
           <Link
-            href="https://www.linkedin.com/in/lai-anh-tuan"
+            href={footerData.linkedInUrl}
             target="_blank"
             rel="noopener noreferrer"
             className="text-primary-foreground/60 transition-colors hover:text-primary-foreground"
@@ -19,7 +20,7 @@ export function Footer() {
           </Link>
         </div>
         <p className="text-sm text-primary-foreground/40">
-          {"© 2026 Lai Anh Tuan. All rights reserved."}
+          {footerData.copyright}
         </p>
       </div>
     </footer>
